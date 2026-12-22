@@ -62,3 +62,35 @@ content:
       - { name: notes, label: Project status / caveats, type: text }
       - { name: featured, label: Feature on homepage, type: boolean }
       - { name: order, label: Display order, type: number }
+  - name: graphic-design
+    label: Graphic Design Projects
+    type: collection
+    path: src/data/graphic-design
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, category, featured, order]
+    fields:
+      - { name: title, label: Project title, type: string, required: true }
+      - { name: category, label: Category / discipline, type: string }
+      - { name: tagline, label: Card headline, type: string }
+      - { name: image, label: Cover image, type: image, required: true }
+      - { name: summary, label: Project overview, type: text }
+      - { name: brief, label: Brief / objective, type: text }
+      - { name: direction, label: Creative direction, type: text }
+      - { name: deliverables, label: Deliverables, type: text }
+      - name: gallery
+        label: Design work / campaign assets
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{caption}"
+        fields:
+          - { name: image, label: Artwork image, type: image, required: true }
+          - { name: caption, label: Caption, type: string }
+          - { name: alt, label: Accessibility description, type: string }
+      - { name: notes, label: Notes / credits, type: text }
+      - { name: featured, label: Feature on homepage, type: boolean }
+      - { name: order, label: Display order, type: number }
