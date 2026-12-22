@@ -1,7 +1,7 @@
 ---
-import Base from '../../../../layouts/Base.astro';
+import Base from '../../../layouts/Base.astro';
 export function getStaticPaths(){
- const files=import.meta.glob('../../../../data/graphic-design/*.json',{eager:true,import:'default'});
+ const files=import.meta.glob('../../../data/graphic-design/*.json',{eager:true,import:'default'});
  return Object.entries(files).map(([file,project])=>({params:{slug:file.split('/').pop().replace('.json','')},props:{project}}));
 }
 const {project}=Astro.props;
