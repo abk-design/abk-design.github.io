@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+const uiFiles = import.meta.glob('../../data/projects/*.json',{eager:true,import:'default'});
+const graphicFiles = import.meta.glob('../../data/graphic-design/*.json',{eager:true,import:'default'});
+const uiProjects = Object.entries(uiFiles).map(([file,p])=>({...p,slug:file.split('/').pop().replace('.json','')})).sort((a,b)=>(a.order||999)-(b.order||999));
+const graphicProjects = Object.entries(graphicFiles).map(([file,p])=>({...p,slug:file.split('/').pop().replace('.json','')})).sort((a,b)=>(a.order||999)-(b.order||999));
+const root=import.meta.env.BASE_URL.replace(/\/$/,'');
+const asset=p=>`${root}${p}`;
+---
+<Base title="Selected Work">
+<main class="work-page">
+  <div class="intro"><p class="eyebrow">A selection of what I do</p><h1>Selected work<span> ✳</span></h1><p class="lead">A collection of digital experiences and visual work, shaped around people, purpose, and the details that matter.</p></div>
+  <section class="work-group"><div class="group-heading"><h2>UI/UX & Product Design</h2><span>{uiProjects.length} projects</span></div>
+    {uiProjects.length ? <div class="projects-grid">{uiProjects.map((p,i)=><a class="project-card" href={`${root}/work/${p.slug}/`}><div class="project-image"><img src={asset(p.image)} alt={`${p.title} project presentation`} loading="lazy"/><span class="corner-arrow">↗</span></div><div class="caption"><div><span class="category">{p.category}</span><h3>{p.title}</h3><p>{p.tagline}</p></div><span class="view">View case study ↗</span></div></a>)}</div> : <p class="empty">Projects will appear here as they are added.</p>}
+  </section>
+  <section class="work-group"><div class="group-heading"><h2>Graphic Design</h2><span>{graphicProjects.length} projects</span></div>
+    {graphicProjects.length ? <div class="projects-grid">{graphicProjects.map((p,i)=><a class="project-card" href={`${root}/work/graphic-design/${p.slug}/`}><div class="project-image"><img src={asset(p.image)} alt={`${p.title} design presentation`} loading="lazy"/><span class="corner-arrow">↗</span></div><div class="caption"><div><span class="category">{p.category}</span><h3>{p.title}</h3><p>{p.tagline}</p></div><span class="view">View project ↗</span></div></a>)}</div> : <p class="empty">Graphic design projects will appear here as they are added.</p>}
+  </section>
+</main>
+</Base>
+<style>
+.work-page{padding:54px 0 20px}.intro{max-width:720px;margin-bottom:82px}.intro h1{font:800 clamp(48px,7vw,82px)/1.08 Manrope,sans-serif;letter-spacing:-4px;margin:12px 0 20px}.intro h1 span{color:#edb8a3}.lead{font-size:18px;line-height:1.8;color:#7c7586;max-width:630px}.work-group{margin:0 0 88px}.group-heading{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid #e8e4e2;padding-bottom:15px;margin-bottom:27px}.group-heading h2{font:800 clamp(23px,3vw,32px) Manrope,sans-serif;letter-spacing:-1.2px;margin:0}.group-heading span{font-size:12px;color:#8c8793}.projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}.project-card{min-width:0}.project-image{height:345px;position:relative;border-radius:23px;overflow:hidden;background:#ece4fa}.project-image img{height:100%;width:100%;object-fit:cover;transition:transform .5s}.project-card:hover img{transform:scale(1.045)}.corner-arrow{position:absolute;right:19px;top:19px;background:white;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;font-size:23px;box-shadow:0 4px 10px #0001}.caption{display:flex;justify-content:space-between;gap:12px;align-items:end;padding:20px 3px 8px}.category{font-size:11px;letter-spacing:.6px;color:#9c91a7;font-weight:700}.caption h3{font:800 25px Manrope,sans-serif;letter-spacing:-.9px;margin:7px 0}.caption p{font-size:13px;color:#8a8591;margin:0;line-height:1.6}.view{font-size:11px;font-weight:700;white-space:nowrap;color:#7960b9;padding-bottom:4px}.empty{font-size:14px;color:#8a8591;padding:20px 0}@media(max-width:650px){.work-page{padding-top:30px}.intro{margin-bottom:55px}.intro h1{letter-spacing:-2.5px}.lead{font-size:15px}.group-heading{align-items:center}.projects-grid{grid-template-columns:1fr}.project-image{height:280px}.caption h3{font-size:22px}.view{display:none}}
+</style>
